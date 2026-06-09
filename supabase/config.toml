@@ -1,0 +1,22 @@
+# ⚠ S1-B Patch v0.1.1 · B4: BEFORE `supabase link`, replace REPLACE_WITH_NEW_PROJECT_REF
+#   with the actual UGX-CORE project ref (20-char Supabase ID).
+#   Example: project_id = "abcdefghijklmnopqrst"
+#   DO NOT commit the production ref (agagwjvtixdqlrgpfpmb).
+
+# UGX-CORE — Auth B (independent pool)
+project_id = "REPLACE_WITH_NEW_PROJECT_REF"
+
+[auth]
+enable_signup = false
+enable_anonymous_sign_ins = false
+jwt_expiry = 3600
+enable_confirmations = true
+
+[auth.email]
+enable_signup = false
+
+# Edge functions (verify_jwt overrides where webhook signed externally)
+[functions.telephony-webhook]
+verify_jwt = false
+[functions.health-check]
+verify_jwt = false

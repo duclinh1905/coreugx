@@ -1,0 +1,13 @@
+*                                          @ugx/arb
+/src/modules/kernel/**                     @ugx/platform @ugx/cto
+/src/modules/m-identity/**                 @ugx/security
+/src/modules/m-trust/**                    @ugx/ops-eng
+/src/modules/m-order/**                    @ugx/order-eng
+/src/modules/m-dispatch/**                 @ugx/order-eng
+/src/modules/m-field/**                    @ugx/field-eng
+/src/modules/m-finance/**                  @ugx/finance-eng @ugx/cfo
+/src/modules/m-warehouse/**                @ugx/ops-eng
+/src/modules/m-telephony/**                @ugx/ops-eng
+/supabase/migrations/*kernel*.sql          @ugx/platform @ugx/cto @ugx/dba
+/supabase/migrations/*identity*.sql        @ugx/security @ugx/dba
+/supabase/functions/fsm-transition/        @ugx/order-eng @ugx/arb

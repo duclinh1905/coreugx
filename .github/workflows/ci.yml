@@ -1,0 +1,23 @@
+name: ci
+on: [pull_request, push]
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Schema reserved-write check
+        run: |
+          if grep -REn 'ALTER\s+(DATABASE\s+postgres|SCHEMA\s+(auth|storage|realtime|vault))' supabase/migrations; then
+            echo "::error::Touches reserved schema"; exit 1; fi
+      - name: RLS required on new tables
+        run: |
+          for f in supabase/migrations/*.sql; do
+            if grep -qE 'CREATE TABLE' "$f" && ! grep -qE 'ENABLE ROW LEVEL SECURITY' "$f"; then
+              echo "::error::$f creates table without RLS"; exit 1; fi
+          done
+      - name: GRANT required
+        run: |
+          for f in supabase/migrations/*.sql; do
+            if grep -qE 'CREATE TABLE' "$f" && ! grep -qE 'GRANT ' "$f"; then
+              echo "::error::$f creates table without GRANT"; exit 1; fi
+          done
